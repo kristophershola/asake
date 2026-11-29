@@ -1,26 +1,511 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Exact Framer Inter & Inter Display @font-face definitions
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/pKRFNWFoZl77qYCAIp84lN1h944.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/ia3uin3hQWqDrVloC1zEtYHWw.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/rZ5DdENNqIdFTIyQQiP5isO7M.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/gcnfba68tfm7qAyrWRCf9r34jg.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/PfdOpgzFf7N2Uye9JX7xRKYTgSc.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/e3ySEnhUUpItjJUo5buJawUl4Y.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/qITWJ2WdG0wrgQPDb8lvnYnTXDg.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/MzumQQZJQBC6KM1omtmwOtsogtI.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/x8eJ5VkmPMHVhVbF0E8JYFJmwc.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://framerusercontent.com/assets/U1kEiQQO1ar9PuYJyyRkclmq8o.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Inter Placeholder";
+  src: local("Arial");
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+  size-adjust: 107.89%;
+}
+
+@font-face {
+  font-family: "Inter Display Placeholder";
+  src: local("Arial");
+  ascent-override: 98.56%;
+  descent-override: 24.54%;
+  line-gap-override: 0%;
+  size-adjust: 98.29%;
+}
+
+/* ==========================================================================
+   Design Tokens & Base Setup
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --token-white: #ffffff;
+  --token-black: #000000;
+  --token-red: #fd2e02;
+  --token-muted: #6f6f6f;
+  --token-light-gray: #b3b3b3;
+  --token-border-dim: rgba(136, 136, 136, 0.2);
+  --token-placeholder: rgba(255, 255, 255, 0.55);
+  --font-inter: "Inter", "Inter Placeholder", sans-serif;
+  --font-display: "Inter Display", "Inter Display Placeholder", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--token-black);
+  color: var(--token-white);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--token-black);
+  color: var(--token-white);
+  font-family: var(--font-inter);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--token-red);
+  color: var(--token-white);
+}
+
+/* Hide native cursor only when desktop fine pointer custom cursor is mounted */
+@media (hover: hover) and (pointer: fine) and (min-width: 810px) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Focus visibility for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--token-red);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Typography Presets Matching Framer Scale (Desktop >=1200, Tablet 810-1199, Mobile <=809)
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+/* Huge Display (~160 / 102 / 58) */
+.type-mega {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 160px;
+  line-height: 130px;
+}
+
+/* Primary Page/Section Title (~100 / 76 / 50) */
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 100px;
+  line-height: 100px;
+}
+
+/* Large Editorial Heading (~80 / 60 / 40) */
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 80px;
+  line-height: 70px;
+}
+
+/* Medium CTA / Link Heading (~48 / 38 / 28) */
+.type-cta {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 48px;
+  line-height: 44px;
+}
+
+/* Large Body / Statement (~44 / 36 / 26) */
+.type-h3-lg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 44px;
+  line-height: 44px;
+}
+
+/* Sub-statement / Studio paragraph (~30 / 24 / 20) */
+.type-lead {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 30px;
+  line-height: 30px;
+}
+
+/* Footer nav & small labels (~24 / 24 / 18) */
+.type-footer-nav {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+  line-height: 24px;
+}
+
+/* Caps Tag / Discipline (~20 / 20 / 16) */
+.type-caps {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+@media (max-width: 1199.98px) {
+  .type-mega {
+    font-size: 102px;
+    line-height: 88px;
+  }
+  .type-h1 {
+    font-size: 76px;
+    line-height: 76px;
+  }
+  .type-h2 {
+    font-size: 60px;
+    line-height: 54px;
+  }
+  .type-cta {
+    font-size: 38px;
+    line-height: 36px;
+  }
+  .type-h3-lg {
+    font-size: 36px;
+    line-height: 36px;
+  }
+  .type-lead {
+    font-size: 24px;
+    line-height: 25px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .type-mega {
+    font-size: 58px;
+    line-height: 50px;
+  }
+  .type-h1 {
+    font-size: 50px;
+    line-height: 50px;
+  }
+  .type-h2 {
+    font-size: 40px;
+    line-height: 38px;
+  }
+  .type-cta {
+    font-size: 28px;
+    line-height: 28px;
+  }
+  .type-h3-lg {
+    font-size: 28px;
+    line-height: 30px;
+  }
+  .type-lead {
+    font-size: 20px;
+    line-height: 22px;
+  }
+  .type-footer-nav {
+    font-size: 18px;
+    line-height: 20px;
+  }
+  .type-caps {
+    font-size: 16px;
+    line-height: 16px;
+  }
+}
+
+/* Container-query scaled wordmarks (100% browser parity with Framer Fit-Text SVG) */
+.wordmark-wrap {
+  container-type: inline-size;
+  width: 100%;
+  user-select: none;
+}
+
+.wordmark-hero {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.75em;
+  font-size: 25.59cqw;
+  text-align: center;
+  white-space: pre;
+  margin: 0;
+}
+
+.wordmark-services {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.75em;
+  font-size: 21.52cqw;
+  text-align: center;
+  white-space: pre;
+  margin: 0;
+}
+
+.wordmark-footer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9em;
+  font-size: 26.43cqw;
+  text-align: center;
+  white-space: pre;
+  margin: 0;
+}
+
+/* Sweep Underline Bar (.framer-v7Hfy / .framer-pe04lr) */
+.sweep-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+.sweep-link-bar {
+  position: absolute;
+  bottom: 0;
+  left: -480px;
+  width: 400px;
+  height: 8px;
+  background-color: #ffffff;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sweep-link:hover .sweep-link-bar,
+.sweep-link:focus-visible .sweep-link-bar {
+  transform: translateX(960px);
+}
+
+@media (max-width: 1199.98px) {
+  .sweep-link {
+    padding-bottom: 6px;
+  }
+  .sweep-link-bar {
+    left: -120px;
+    width: 80px;
+    height: 3px;
+  }
+  .sweep-link:hover .sweep-link-bar,
+  .sweep-link:focus-visible .sweep-link-bar {
+    transform: translateX(340px);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .sweep-link-bar {
+    left: -80px;
+    width: 50px;
+    height: 2px;
+  }
+  .sweep-link:hover .sweep-link-bar,
+  .sweep-link:focus-visible .sweep-link-bar {
+    transform: translateX(260px);
+  }
+}
+
+/* Works Card Desktop Hover Blur & Slide-In Title */
+.work-card-img {
+  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, filter;
+}
+
+.work-card:hover .work-card-img {
+  filter: blur(10px);
+  transform: scale(1.03);
+}
+
+.work-card-overlay {
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+
+.work-card:hover .work-card-overlay {
+  opacity: 0.18;
+}
+
+.work-card-meta {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.work-card:hover .work-card-meta,
+.work-card:focus-visible .work-card-meta {
+  top: 0;
+  opacity: 1;
+}
+
+@media (max-width: 809.98px) {
+  .work-card-meta {
+    top: 0;
+    opacity: 1;
+  }
+  .work-card:hover .work-card-img {
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card-img,
+  .work-card-meta,
+  .sweep-link-bar {
+    transition: none !important;
+  }
+  .work-card:hover .work-card-img {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Menu Drawer Sibling-Dimming Hover (matches Framer drawer interaction) */
+.menu-nav-link {
+  transition: color 0.2s ease;
+}
+
+.menu-nav-list:hover .menu-nav-link:not(:hover) {
+  color: #6f6f6f !important;
+}
+
+.menu-nav-list:hover .menu-nav-link:hover {
+  color: #ffffff !important;
 }
